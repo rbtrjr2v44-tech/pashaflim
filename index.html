@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>PashaFLIM</title>
+  <style>
+    :root {
+      --bg-abyss: #090e14;
+      --bg-panel: #121a24;
+      --bg-panel-2: #17212e;
+      --bg-input: #0c1219;
+      --accent-copper: #e06d44;
+      --accent-copper-hover: #c95b34;
+      --accent-copper-soft: rgba(224, 109, 68, 0.16);
+      --accent-ice: #38bdf8;
+      --accent-ice-soft: rgba(56, 189, 248, 0.14);
+      --line: rgba(148, 163, 184, 0.15);
+      --line-copper: rgba(224, 109, 68, 0.42);
+      --ink: #f1f5f9;
+      --ink-muted: #8fa1b5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-abyss);
+      background-image:
+        radial-gradient(circle at 85% 5%, var(--accent-copper-soft), transparent 38%),
+        radial-gradient(circle at 10% 35%, var(--accent-ice-soft), transparent 42%);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      min-height: 100vh;
+      padding-bottom: 105px;
+      overflow-x: hidden;
+    }
+
+    /* هێدەرێ سەری */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: rgba(9, 14, 20, 0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #162230, #0d131b);
+      border: 1.5px solid var(--line-copper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(224, 109, 68, 0.22);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+    }
+
+    .brand-text b {
+      color: var(--accent-copper);
+    }
+
+    .top-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* بارێ لێگەڕیانێ یێ خێرا */
+    .search-wrap {
+      padding: 10px 16px 4px;
+      display: none;
+    }
+    .search-wrap.show {
+      display: block;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-panel);
+      border: 1px solid var(--line-copper);
+      color: var(--ink);
+      font-size: 13px;
+      outline: none;
+    }
+
+    /* هێڵا بەشان */
+    .cat-strip {
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .cat-strip::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      padding: 7px 14px;
+      border-radius: 99px;
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .cat-pill.active {
+      background: var(--accent-copper);
+      color: #fff;
+      border-color: var(--accent-copper);
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(224, 109, 68, 0.28);
+    }
+
+    /* شاشەیا سەرەکی (ڤالا بۆ تژیکرنێ) */
+    .spotlight {
+      margin: 12px 16px;
+      padding: 20px 18px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #131d29 0%, #0d131b 100%);
+      border: 1px solid var(--line-copper);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .spotlight-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-ice);
+      background: var(--accent-ice-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .spotlight h1 {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .spotlight-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .spotlight-meta span {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .spotlight p {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .spotlight-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-copper {
+      flex: 1.2;
+      background: var(--accent-copper);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-copper:active {
+      background: var(--accent-copper-hover);
+    }
+
+    .btn-slate {
+      flex: 1;
+      background: var(--bg-panel);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* کارتێ ئەندامەتیا تایبەت */
+    .member-strip {
+      margin: 12px 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--bg-panel);
+      border-right: 4px solid var(--accent-copper);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .member-strip h3 {
+      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .member-strip p {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .member-badge {
+      background: var(--accent-copper-soft);
+      color: var(--accent-copper);
+      border: 1px solid var(--line-copper);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* بەشێن سەرەکی (ڤالا بۆ بارکرنا فلیمان) */
+    .sec {
+      margin-top: 22px;
+      padding: 0 16px;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .sec-head h2 {
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sec-head h2::before {
+      content: "";
+      width: 4px;
+      height: 16px;
+      border-radius: 4px;
+      background: var(--accent-copper);
+    }
+
+    .sec-more {
+      font-size: 12px;
+      color: var(--accent-ice);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* چپسێن حەزا ئیڤارێ */
+    .mood-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .mood-chips::-webkit-scrollbar { display: none; }
+
+    .mood-chip {
+      padding: 7px 14px;
+      border-radius: 12px;
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .mood-chip.active {
+      background: var(--accent-copper-soft);
+      color: var(--accent-copper);
+      border-color: var(--line-copper);
+      font-weight: 700;
+    }
+
+    .row-slots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .empty-card {
+      aspect-ratio: 2 / 3;
+      border-radius: 14px;
+      background: var(--bg-panel);
+      border: 1px dashed var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      color: var(--ink-muted);
+      font-size: 11px;
+      text-align: center;
+      padding: 6px;
+    }
+
+    .empty-card b {
+      font-size: 18px;
+      color: var(--accent-copper);
+    }
+
+    .empty-box {
+      background: var(--bg-panel);
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 12px;
+    }
+
+    .two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .col-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* بارێ خوارێ یێ سەردەمیانە */
+    .bottom-dock {
+      position: fixed;
+      bottom: 12px;
+      left: 14px;
+      right: 14px;
+      height: 64px;
+      background: rgba(14, 21, 30, 0.92);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 90;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    .dock-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--ink-muted);
+      font-size: 11px;
+      cursor: pointer;
+      min-width: 52px;
+    }
+
+    .dock-item.active {
+      color: var(--accent-copper);
+      font-weight: 700;
+    }
+
+    .dock-search {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--accent-copper);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-top: -24px;
+      border: 4px solid var(--bg-abyss);
+      box-shadow: 0 6px 18px rgba(224, 109, 68, 0.45);
+      cursor: pointer;
+    }
+
+    /* مێنۆیا تەنیشتێ */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 120;
+      display: none;
+    }
+    .backdrop.open { display: block; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -84%;
+      width: 82%;
+      max-width: 320px;
+      height: 100vh;
+      background: var(--bg-abyss);
+      border-left: 1px solid var(--line-copper);
+      z-index: 130;
+      padding: 18px 16px 34px;
+      transition: right 0.25s ease;
+      overflow-y: auto;
+    }
+    .drawer.open { right: 0; }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .drawer-auth {
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .drawer-auth p {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .drawer-auth-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .drawer-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-item {
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--bg-panel);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    /* پەنجەرەیێن چوونا ژوور و تۆمارکرنێ و هەڵبژارتنان */
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 12, 0.88);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 20px 14px 44px;
+      overflow-y: auto;
+    }
+    .auth-overlay.show {
+      display: flex;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 410px;
+      background: linear-gradient(160deg, #131d29 0%, #0d131b 100%);
+      border: 1px solid var(--line-copper);
+      border-radius: 22px;
+      padding: 22px 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+    }
+
+    .auth-top-bar {
+      display: flex;
+      justify-content: flex-start;
+      margin-bottom: 6px;
+    }
+
+    .auth-title {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .auth-subtitle {
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    .auth-subtitle b {
+      color: var(--accent-copper);
+    }
+
+    .perks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .perk-pill {
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 99px;
+    }
+
+    .avatar-picker {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .avatar-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--bg-panel);
+      border: 1.5px solid var(--line-copper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: var(--accent-copper);
+      cursor: pointer;
+    }
+
+    .avatar-handle {
+      font-size: 12px;
+      color: var(--accent-ice);
+      font-weight: 600;
+    }
+
+    .field-group {
+      margin-bottom: 13px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .field-row-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .forgot-link {
+      font-size: 11px;
+      color: var(--accent-copper);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .input-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-input);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0 12px;
+      height: 44px;
+    }
+
+    .input-box:focus-within {
+      border-color: var(--accent-copper);
+    }
+
+    .input-box input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--ink);
+      font-size: 13px;
+      outline: none;
+      padding: 0 8px;
+    }
+
+    .input-icon-btn {
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .strength-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    .remember-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0 16px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .remember-row input {
+      accent-color: var(--accent-copper);
+      width: 16px;
+      height: 16px;
+    }
+
+    .submit-main-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent-copper);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(224, 109, 68, 0.28);
+    }
+
+    .submit-main-btn:active {
+      background: var(--accent-copper-hover);
+    }
+
+    .divider-or {
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin: 14px 0;
+    }
+
+    .google-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .switch-auth-text {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .switch-auth-link {
+      color: var(--accent-copper);
+      font-weight: 700;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .auth-status {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--accent-ice);
+      min-height: 16px;
+    }
+
+    .plan-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .plan-box.featured {
+      border-color: var(--line-copper);
+    }
+
+    .plan-box h4 {
+      font-size: 14px;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    .plan-box p {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- هێدەرێ سەری -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo-box">
+        <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 12L11.5 19L18 9L24.5 19L30 12L28 25H8L6 12Z" fill="#e06d44" stroke="#f1f5f9" stroke-width="1.4" stroke-linejoin="round"/>
+          <circle cx="18" cy="29.5" r="3" fill="#38bdf8"/>
+        </svg>
+      </div>
+      <div class="brand-text">Pasha<b>FLIM</b></div>
+    </div>
+    <div class="top-btns">
+      <button class="icon-btn" onclick="openInfoModal('ئاگەهداری', 'هیشتا چ ئاگەهدارییێن نوو نینن.')" title="ئاگەهداری">🔔</button>
+      <button class="icon-btn" onclick="toggleDrawer(true)" title="مێنۆ">☰</button>
+    </div>
+  </header>
+
+  <!-- لێگەڕیانا خێرا -->
+  <div id="searchWrap" class="search-wrap">
+    <input id="quickSearchInput" type="text" placeholder="لێگەڕیان د ناڤ PashaFLIM دا..." oninput="handleQuickSearch(this.value)">
+  </div>
+
+  <!-- هێڵا بەشان -->
+  <div class="cat-strip">
+    <div class="cat-pill active" onclick="pickCat(this, 'هەمی')">هەمی</div>
+    <div class="cat-pill" onclick="pickCat(this, 'فلم')">فلم</div>
+    <div class="cat-pill" onclick="pickCat(this, 'زنجیرە')">زنجیرە</div>
+    <div class="cat-pill" onclick="pickCat(this, 'ئەنیمێ')">ئەنیمێ</div>
+    <div class="cat-pill" onclick="pickCat(this, 'کۆلێکشن')">کۆلێکشن</div>
+    <div class="cat-pill" onclick="pickCat(this, 'کارتۆن')">کارتۆن</div>
+    <div class="cat-pill" onclick="pickCat(this, 'ڕیزبەندی')">ڕیزبەندی</div>
+  </div>
+
+  <!-- شاشەیا سەرەکی (ڤالا بۆ تژیکرنێ) -->
+  <section class="spotlight">
+    <div class="spotlight-tag" id="spotlightTag">بەشێ سەرەکی • ڤالا</div>
+    <h1 id="spotlightTitle">ناڤێ فلمێ سەرەکی ل ڤێرێ</h1>
+    <div class="spotlight-meta">
+      <span>کوالێتی</span>
+      <span>ساڵ</span>
+      <span>ڕەیتینگ</span>
+    </div>
+    <p>جهێ ناساندن و کورتیا فلم یان زنجیرەیا هەلبژارتی — ب کەیفا خۆ پاشێ تژی بکە.</p>
+    <div class="spotlight-actions">
+      <button class="btn-copper" onclick="openInfoModal('پەخشا فلمی', 'هیشتا چ فلم نەهاتییە بارکرن بۆ دیتنێ.')">▶ دیتنا فلمی</button>
+      <button class="btn-slate" onclick="openInfoModal('زانیاری زیاتر', 'زانیاری و کورتیا فلمی ل ڤێرێ دێ هێنە نیشاندان پشتی زێدەکرنا فلمی.')">زانیاری زیاتر</button>
+    </div>
+  </section>
+
+  <!-- ئەندامەتیا تایبەت -->
+  <div class="member-strip" onclick="openVipModal()">
+    <div>
+      <h3>ئەندامەتیا تایبەت</h3>
+      <p>پەخشا بێی ڕیکلام بۆ مۆبایل و شاشەیان</p>
+    </div>
+    <div class="member-badge">پلانێن VIP</div>
+  </div>
+
+  <!-- ئەڤڕۆ ئیڤاری تە حەز ژ چ یە؟ -->
+  <section class="sec">
+    <div class="sec-head">
+      <h2>ئەڤڕۆ ئیڤاری تە حەز ژ چ یە؟</h2>
+    </div>
+    <div class="mood-chips">
+      <div class="mood-chip active" onclick="pickMood(this)">هەمی</div>
+      <div class="mood-chip" onclick="pickMood(this)">ئاکشن و هەیەجان</div>
+      <div class="mood-chip" onclick="pickMood(this)">ڕۆمانسی</div>
+      <div class="mood-chip" onclick="pickMood(this)">نهێنی و ترس</div>
+      <div class="mood-chip" onclick="pickMood(this)">دراما</div>
+    </div>
+    <div class="empty-box" id="moodEmptyBox">هیشتا چ فلم ل ڤی بەشی نەهاتینە زێدەکرن</div>
+  </section>
+
+  <!-- فلمێن ترێند -->
+  <section class="sec">
+    <div class="sec-head">
+      <h2>فلمێن ترێند</h2>
+      <button class="sec-more" onclick="openInfoModal('فلمێن ترێند', 'هیشتا چ فلمێن ترێند نەهاتینە زێدەکرن.')">هەمی ‹</button>
+    </div>
+    <div class="row-slots">
+      <div class="empty-card"><b>+</b><span>ڤالا</span></div>
+      <div class="empty-card"><b>+</b><span>ڤالا</span></div>
+      <div class="empty-card"><b>+</b><span>ڤالا</span></div>
+    </div>
+  </section>
+
+  <!-- نویترین زنجیرە -->
+  <section class="sec">
+    <div class="sec-head">
+      <h2>نویترین زنجیرە</h2>
+      <button class="sec-more" onclick="openInfoModal('نویترین زنجیرە', 'هیشتا چ زنجیرە نەهاتینە زێدەکرن.')">هەمی ‹</button>
+    </div>
+    <div class="row-slots">
+      <div class="empty-card"><b>+</b><span>ڤالا</span></div>
+      <div class="empty-card"><b>+</b><span>ڤالا</span></div>
+      <div class="empty-card"><b>+</b><span>ڤالا</span></div>
+    </div>
+  </section>
+
+  <!-- زنجیرە فلم و ژانرێن سەرەکی -->
+  <section class="sec">
+    <div class="sec-head">
+      <h2>زنجیرە فلم و بەش</h2>
+      <button class="sec-more" onclick="openInfoModal('زنجیرە فلم', 'جهێ کۆلێکشن و زنجیرە فلمان هێشتا ڤالا یە.')">هەمی ‹</button>
+    </div>
+    <div class="empty-box">جهێ کۆلێکشن و زنجیرە فلمان — ڤالا</div>
+    <div class="two-cols">
+      <div class="col-box" onclick="openInfoModal('دراما', 'بەشێ درامایێ — ڤالا')">دراما</div>
+      <div class="col-box" onclick="openInfoModal('ئەنیمەیشن', 'بەشێ ئەنیماسیۆنێ — ڤالا')">ئەنیمەیشن</div>
+    </div>
+  </section>
+
+  <!-- نویترین کۆمێنت -->
+  <section class="sec">
+    <div class="sec-head">
+      <h2>نویترین کۆمێنت</h2>
+    </div>
+    <div class="empty-box">هیشتا چ کۆمێنت نینن</div>
+  </section>
+
+  <!-- بارێ خوارێ -->
+  <nav class="bottom-dock">
+    <div class="dock-item active" onclick="setDockActive(this); window.scrollTo({top:0, behavior:'smooth'})">
+      <span>🏠</span>
+      <span>دەستپێک</span>
+    </div>
+    <div class="dock-item" onclick="setDockActive(this); openInfoModal('فلم', 'بەشێ فلمان — ڤالا')">
+      <span>🎬</span>
+      <span>فلم</span>
+    </div>
+    <div class="dock-search" onclick="toggleSearchFocus()">🔍</div>
+    <div class="dock-item" onclick="setDockActive(this); openInfoModal('زنجیرە', 'بەشێ زنجیرەیان — ڤالا')">
+      <span>📺</span>
+      <span>زنجیرە</span>
+    </div>
+    <div class="dock-item" onclick="toggleDrawer(true)">
+      <span>•••</span>
+      <span>زیاتر</span>
+    </div>
+  </nav>
+
+  <!-- مێنۆیا تەنیشتێ -->
+  <div id="backdrop" class="backdrop" onclick="toggleDrawer(false)"></div>
+  <aside id="drawer" class="drawer">
+    <div class="drawer-head">
+      <strong style="font-size:16px;">PashaFLIM</strong>
+      <button class="icon-btn" onclick="toggleDrawer(false)">✕</button>
+    </div>
+
+    <div class="drawer-auth">
+      <p>هەژمارێ خۆ ڤەکە بۆ پاراستنا لیستا دڵخوازان</p>
+      <div class="drawer-auth-btns">
+        <button class="btn-copper" style="padding:9px; font-size:12px;" onclick="openAuth('login')">چوونا ژوور</button>
+        <button class="btn-slate" style="padding:9px; font-size:12px;" onclick="openAuth('register')">تۆمارکرن</button>
+      </div>
+    </div>
+
+    <div class="drawer-menu">
+      <div class="drawer-item" onclick="drawerNavigate('ترێند')"><span>📈 ترێند</span><span>‹</span></div>
+      <div class="drawer-item" onclick="drawerNavigate('کۆلێکشن')"><span>📁 کۆلێکشن</span><span>‹</span></div>
+      <div class="drawer-item" onclick="drawerNavigate('درامایا کۆری')"><span>📺 درامایا کۆری</span><span>‹</span></div>
+      <div class="drawer-item" onclick="drawerNavigate('ئەنیمێ')"><span>⭐ ئەنیمێ</span><span>‹</span></div>
+      <div class="drawer-item" onclick="drawerNavigate('کارتۆن')"><span>🧸 کارتۆن</span><span>‹</span></div>
+      <div class="drawer-item" onclick="drawerNavigate('وەرگێڕ')"><span>🌐 وەرگێڕ</span><span>‹</span></div>
+      <div class="drawer-item" onclick="drawerNavigate('فاکت')"><span>📑 فاکت</span><span>‹</span></div>
+      <div class="drawer-item" onclick="drawerNavigate('داخوازی')"><span>➕ داخوازی</span><span>‹</span></div>
+      <div class="drawer-item" onclick="drawerNavigate('ئەڤ شەڤە دێ چ دیتن؟')"><span>🕒 ئەڤ شەڤە دێ چ دیتن؟</span><span>‹</span></div>
+    </div>
+  </aside>
+
+  <!-- پەنجەرەیا چوونا ژوور و تۆمارکرنێ -->
+  <div id="authOverlay" class="auth-overlay" onclick="closeAuth(event)">
+    <div class="auth-card" onclick="event.stopPropagation()">
+      <div class="auth-top-bar">
+        <button class="icon-btn" onclick="closeAuth()">✕</button>
+      </div>
+
+      <!-- فۆرما چوونا ژوورێ -->
+      <div id="loginView">
+        <h2 class="auth-title">چوونا ژوور</h2>
+        <p class="auth-subtitle">بەخێرهاتی بۆ <b>PashaFLIM</b></p>
+
+        <div class="field-group">
+          <label class="field-label">ئیمێل / ناڤێ بەکارهێنەری / ژمارا مۆبایلی</label>
+          <div class="input-box">
+            <input id="loginUser" type="text" placeholder="ئیمێل، ناڤ یان مۆبایل">
+            <span>👤</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-row-between">
+            <label class="field-label" style="margin-bottom:0;">پەیڤا نهێنی</label>
+            <button type="button" class="forgot-link" onclick="showAuthMessage('ناردنا لینکا گوهۆڕینا پەیڤا نهێنی ل ڕووکاری ئامادەیە')">پەیڤا نهێنی ژبیرڤەچوویە؟</button>
+          </div>
+          <div class="input-box">
+            <input id="loginPass" type="password" placeholder="••••••••">
+            <button type="button" class="input-icon-btn" onclick="togglePass('loginPass')">👁</button>
+            <span>🔒</span>
+          </div>
+        </div>
+
+        <label class="remember-row">
+          <input type="checkbox" checked>
+          <span>من ل بیر بینە (Remember me)</span>
+        </label>
+
+        <button type="button" class="submit-main-btn" onclick="handleLogin()">چوونا ژوور ←</button>
+
+        <div class="divider-or">یان ل ڕێکەیا</div>
+
+        <button type="button" class="google-btn" onclick="showAuthMessage('دوگمەیا چوونا ژوورێ ب Google ل ڕووکاری دانایە')">
+          <span>G</span>
+          <span>بەردەوامبوون ب Google</span>
+        </button>
+
+        <div class="switch-auth-text">
+          هەژمارا تە نینە؟
+          <button type="button" class="switch-auth-link" onclick="switchAuthView('register')">دروستکرنا هەژمارەکا نوو</button>
+        </div>
+      </div>
+
+      <!-- فۆرما تۆمارکرنێ -->
+      <div id="registerView" style="display:none;">
+        <h2 class="auth-title">تۆمارکرن</h2>
+        <p class="auth-subtitle">هەژمارەکێ ل <b>PashaFLIM</b> چێ بکە</p>
+
+        <div class="perks-list">
+          <div class="perk-pill">★ کوالێتی سینەمایی 4K</div>
+          <div class="perk-pill">🔖 کۆمەڵە و لیستی تایبەت</div>
+          <div class="perk-pill">💬 گفتوگۆ و هەڵسەنگاندن</div>
+        </div>
+
+        <div class="avatar-picker">
+          <div class="avatar-circle" onclick="showAuthMessage('جهێ هەلبژارتنا وێنەیێ پڕۆفایلێ')">+</div>
+          <div class="avatar-handle">@username</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">ناڤێ سیانی</label>
+          <div class="input-box">
+            <input id="regFullName" type="text" placeholder="ناڤێ خۆ بنڤیسە" oninput="updateHandle()">
+            <span>👤</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">ناڤێ بەکارهێنەری (Username)</label>
+          <div class="input-box">
+            <input id="regUsername" type="text" placeholder="username" oninput="updateHandle()">
+            <span>@</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">ئیمێل (Email)</label>
+          <div class="input-box">
+            <input id="regEmail" type="email" placeholder="example@mail.com">
+            <span>✉️</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">ژمارا مۆبایلی</label>
+          <div class="input-box">
+            <input id="regPhone" type="tel" placeholder="0750XXXXXXX">
+            <span>📞</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">بەرواری لەدایکبوون</label>
+          <div class="input-box">
+            <input id="regBirth" type="date">
+            <span>📅</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">پەیڤا نهێنی</label>
+          <div class="input-box">
+            <input id="regPass" type="password" placeholder="••••••••" oninput="checkStrength()">
+            <button type="button" class="input-icon-btn" onclick="togglePass('regPass')">👁</button>
+            <span>🔒</span>
+          </div>
+          <div class="strength-row">
+            <span>هێزا پەیڤا نهێنی:</span>
+            <span id="strengthText">-</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">دووبارە کرنا پەیڤا نهێنی</label>
+          <div class="input-box">
+            <input id="regPass2" type="password" placeholder="••••••••">
+            <button type="button" class="input-icon-btn" onclick="togglePass('regPass2')">👁</button>
+            <span>🔒</span>
+          </div>
+        </div>
+
+        <button type="button" class="submit-main-btn" onclick="handleRegister()">تەواوکردنی تۆماربوون ✓</button>
+
+        <div class="divider-or">یان ل ڕێکەیا</div>
+
+        <button type="button" class="google-btn" onclick="showAuthMessage('دوگمەیا تۆمارکرنێ ب Google ل ڕووکاری دانایە')">
+          <span>G</span>
+          <span>بەردەوامبوون ب Google</span>
+        </button>
+
+        <div class="switch-auth-text">
+          بەری نوکە هەژمار دروستکریە؟
+          <button type="button" class="switch-auth-link" onclick="switchAuthView('login')">چوونا ژوور</button>
+        </div>
+      </div>
+
+      <!-- پەنجەرەیا پلانێن VIP -->
+      <div id="vipView" style="display:none;">
+        <h2 class="auth-title">ئەندامەتیا VIP</h2>
+        <p class="auth-subtitle">پلانێن شاهانە یێن <b>PashaFLIM</b></p>
+
+        <div class="plan-box">
+          <h4>پلانا مانگانە</h4>
+          <p>پەخشا بێی ڕیکلام و کوالێتیا HD / Full HD</p>
+        </div>
+        <div class="plan-box featured">
+          <h4>پلانا VIP 4K (تایبەت)</h4>
+          <p>کوالێتیا 4K Ultra، لیستا تایبەت و پەخشا بلەز ل سەر هەمی ئامیران</p>
+        </div>
+        <button type="button" class="submit-main-btn" onclick="closeAuth()">باشە</button>
+      </div>
+
+      <!-- پەنجەرەیا زانیاری و پەیامێن بەشان -->
+      <div id="infoView" style="display:none;">
+        <h2 class="auth-title" id="infoModalTitle">بەش</h2>
+        <p class="auth-subtitle" id="infoModalBody">زانیاری</p>
+        <button type="button" class="submit-main-btn" onclick="closeAuth()">گرتن</button>
+      </div>
+
+      <div id="authStatus" class="auth-status"></div>
+    </div>
+  </div>
+
+  <script>
+    function toggleDrawer(show) {
+      document.getElementById('drawer').classList.toggle('open', show);
+      document.getElementById('backdrop').classList.toggle('open', show);
+    }
+
+    function toggleSearchFocus() {
+      const wrap = document.getElementById('searchWrap');
+      wrap.classList.add('show');
+      const input = document.getElementById('quickSearchInput');
+      input.focus();
+      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function handleQuickSearch(val) {
+      const box = document.getElementById('moodEmptyBox');
+      if (val.trim()) {
+        box.textContent = `لێگەڕیان بۆ "${val.trim()}" — هیشتا چ فلم نەهاتینە بارکرن`;
+      } else {
+        box.textContent = 'هیشتا چ فلم ل ڤی بەشی نەهاتینە زێدەکرن';
+      }
+    }
+
+    function pickCat(el, name) {
+      document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('spotlightTag').textContent = `بەشێ ${name} • ڤالا`;
+    }
+
+    function pickMood(el) {
+      document.querySelectorAll('.mood-chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('moodEmptyBox').textContent = `بەشێ "${el.textContent}" — هیشتا چ فلم نەهاتینە زێدەکرن`;
+    }
+
+    function setDockActive(el) {
+      document.querySelectorAll('.dock-item').forEach(d => d.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function hideAllAuthViews() {
+      document.getElementById('loginView').style.display = 'none';
+      document.getElementById('registerView').style.display = 'none';
+      document.getElementById('vipView').style.display = 'none';
+      document.getElementById('infoView').style.display = 'none';
+      document.getElementById('authStatus').textContent = '';
+    }
+
+    function openAuth(view) {
+      toggleDrawer(false);
+      hideAllAuthViews();
+      if (view === 'login') {
+        document.getElementById('loginView').style.display = 'block';
+      } else {
+        document.getElementById('registerView').style.display = 'block';
+      }
+      document.getElementById('authOverlay').classList.add('show');
+    }
+
+    function openVipModal() {
+      hideAllAuthViews();
+      document.getElementById('vipView').style.display = 'block';
+      document.getElementById('authOverlay').classList.add('show');
+    }
+
+    function openInfoModal(title, body) {
+      hideAllAuthViews();
+      document.getElementById('infoModalTitle').textContent = title;
+      document.getElementById('infoModalBody').textContent = body;
+      document.getElementById('infoView').style.display = 'block';
+      document.getElementById('authOverlay').classList.add('show');
+    }
+
+    function drawerNavigate(sectionName) {
+      toggleDrawer(false);
+      openInfoModal(sectionName, `بەشێ "${sectionName}" ل ناڤ PashaFLIM ئامادەیە و هیشتا ڤالا یە.`);
+    }
+
+    function closeAuth(e) {
+      if (!e || e.target.id === 'authOverlay') {
+        document.getElementById('authOverlay').classList.remove('show');
+      }
+    }
+
+    function switchAuthView(view) {
+      openAuth(view);
+    }
+
+    function togglePass(id) {
+      const input = document.getElementById(id);
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    function updateHandle() {
+      const raw = document.getElementById('regUsername').value.trim().replace(/^@+/, '');
+      document.querySelector('.avatar-handle').textContent = raw ? '@' + raw : '@username';
+    }
+
+    function checkStrength() {
+      const val = document.getElementById('regPass').value;
+      const el = document.getElementById('strengthText');
+      if (!val) { el.textContent = '-'; el.style.color = 'var(--ink-muted)'; return; }
+      if (val.length < 6) { el.textContent = 'لاواز'; el.style.color = '#f87171'; }
+      else if (val.length < 10) { el.textContent = 'ناڤنجی'; el.style.color = '#fbbf24'; }
+      else { el.textContent = 'بەهێز'; el.style.color = '#38bdf8'; }
+    }
+
+    function showAuthMessage(msg) {
+      document.getElementById('authStatus').textContent = msg;
+    }
+
+    function handleLogin() {
+      const u = document.getElementById('loginUser').value.trim();
+      const p = document.getElementById('loginPass').value.trim();
+      if (!u || !p) {
+        showAuthMessage('هیڤیە هەردوو خانەیان تژی بکە');
+        return;
+      }
+      showAuthMessage(`پەنجەرەیا چوونا ژوورێ بۆ ${u} ئامادە کرا`);
+    }
+
+    function handleRegister() {
+      const name = document.getElementById('regFullName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const pass = document.getElementById('regPass').value.trim();
+      const pass2 = document.getElementById('regPass2').value.trim();
+      if (!name || !email || !pass) {
+        showAuthMessage('هیڤیە خانەیێن سەرەکی یێن تۆمارکرنێ تژی بکە');
+        return;
+      }
+      if (pass !== pass2) {
+        showAuthMessage('پەیڤێن نهێنی وەک ئێک نینن');
+        return;
+      }
+      showAuthMessage(`فۆرما تۆمارکرنێ بۆ ${name} ب سەرکەفتی هاتە پشکنین`);
+    }
+  </script>
+</body>
+</html>
