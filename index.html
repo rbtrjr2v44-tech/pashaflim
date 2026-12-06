@@ -40,7 +40,6 @@
       overflow-x: hidden;
     }
 
-    /* هێدەرێ سەری */
     .topbar {
       position: sticky;
       top: 0;
@@ -58,6 +57,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .brand-logo-box {
@@ -86,6 +86,7 @@
     .top-btns {
       display: flex;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
@@ -106,7 +107,6 @@
       transform: scale(0.96);
     }
 
-    /* بارێ لێگەڕیانێ یێ خێرا */
     .search-wrap {
       padding: 10px 16px 4px;
       display: none;
@@ -125,7 +125,6 @@
       outline: none;
     }
 
-    /* هێڵا بەشان */
     .cat-strip {
       display: flex;
       gap: 8px;
@@ -146,6 +145,7 @@
       white-space: nowrap;
       cursor: pointer;
       transition: 0.18s;
+      flex-shrink: 0;
     }
 
     .cat-pill.active {
@@ -156,7 +156,6 @@
       box-shadow: 0 4px 12px rgba(224, 109, 68, 0.28);
     }
 
-    /* شاشەیا سەرەکی (ڤالا بۆ تژیکرنێ) */
     .spotlight {
       margin: 12px 16px;
       padding: 20px 18px;
@@ -207,11 +206,13 @@
 
     .spotlight-actions {
       display: flex;
+      flex-wrap: wrap;
       gap: 10px;
     }
 
     .btn-copper {
       flex: 1.2;
+      min-width: 120px;
       background: var(--accent-copper);
       color: #fff;
       border: none;
@@ -227,6 +228,7 @@
 
     .btn-slate {
       flex: 1;
+      min-width: 100px;
       background: var(--bg-panel);
       color: var(--ink);
       border: 1px solid var(--line);
@@ -237,7 +239,23 @@
       cursor: pointer;
     }
 
-    /* کارتێ ئەندامەتیا تایبەت */
+    .test-video-box {
+      display: none;
+      margin-bottom: 14px;
+    }
+
+    .test-video-box.show {
+      display: block;
+    }
+
+    .test-video-box video {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--line-copper);
+      background: #000;
+      max-height: 260px;
+    }
+
     .member-strip {
       margin: 12px 16px;
       padding: 14px 16px;
@@ -274,9 +292,9 @@
       font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    /* بەشێن سەرەکی (ڤالا بۆ بارکرنا فلیمان) */
     .sec {
       margin-top: 22px;
       padding: 0 16px;
@@ -313,7 +331,6 @@
       cursor: pointer;
     }
 
-    /* چپسێن حەزا ئیڤارێ */
     .mood-chips {
       display: flex;
       gap: 8px;
@@ -333,6 +350,7 @@
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .mood-chip.active {
@@ -344,8 +362,77 @@
 
     .row-slots {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
+      width: 100%;
+    }
+
+    .media-card {
+      border-radius: 14px;
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .media-poster {
+      aspect-ratio: 2 / 3;
+      width: 100%;
+      background: #0d141d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .media-poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-poster-fallback {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--accent-copper);
+    }
+
+    .media-card-body {
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .media-card-type {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--accent-ice);
+    }
+
+    .media-card-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .media-card-sub {
+      font-size: 10px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .empty-card {
@@ -362,6 +449,9 @@
       font-size: 11px;
       text-align: center;
       padding: 6px;
+      cursor: pointer;
+      min-width: 0;
+      width: 100%;
     }
 
     .empty-card b {
@@ -397,7 +487,115 @@
       cursor: pointer;
     }
 
-    /* بارێ خوارێ یێ سەردەمیانە */
+    .subpage-view {
+      display: none;
+      padding: 14px 16px 32px;
+    }
+    .subpage-view.show {
+      display: block;
+    }
+
+    .detail-back-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-banner-card {
+      background: linear-gradient(150deg, #15202e 0%, #0d131b 100%);
+      border: 1px solid var(--line-copper);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-banner-card h1 {
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .section-banner-card p {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .detail-hero {
+      background: linear-gradient(155deg, #15202e 0%, #0d131b 100%);
+      border: 1px solid var(--line-copper);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .detail-poster-box {
+      width: 150px;
+      aspect-ratio: 2 / 3;
+      margin: 0 auto 14px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line-copper);
+      background: #0b1017;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .detail-poster-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .detail-title {
+      text-align: center;
+      font-size: 21px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .detail-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 11px;
+    }
+
+    .detail-chips span {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px 10px;
+      border-radius: 99px;
+      color: var(--ink-muted);
+    }
+
+    .detail-story {
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.7;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .detail-player-wrap {
+      display: none;
+      margin-top: 12px;
+    }
+    .detail-player-wrap.show {
+      display: block;
+    }
+    .detail-player-wrap video {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--line-copper);
+      background: #000;
+      max-height: 280px;
+    }
+
     .bottom-dock {
       position: fixed;
       bottom: 12px;
@@ -445,9 +643,9 @@
       border: 4px solid var(--bg-abyss);
       box-shadow: 0 6px 18px rgba(224, 109, 68, 0.45);
       cursor: pointer;
+      flex-shrink: 0;
     }
 
-    /* مێنۆیا تەنیشتێ */
     .backdrop {
       position: fixed;
       inset: 0;
@@ -496,6 +694,7 @@
 
     .drawer-auth-btns {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
@@ -515,7 +714,6 @@
       cursor: pointer;
     }
 
-    /* پەنجەرەیێن چوونا ژوور و تۆمارکرنێ و هەڵبژارتنان */
     .auth-overlay {
       position: fixed;
       inset: 0;
@@ -534,7 +732,7 @@
 
     .auth-card {
       width: 100%;
-      max-width: 410px;
+      max-width: 420px;
       background: linear-gradient(160deg, #131d29 0%, #0d131b 100%);
       border: 1px solid var(--line-copper);
       border-radius: 22px;
@@ -565,52 +763,6 @@
 
     .auth-subtitle b {
       color: var(--accent-copper);
-    }
-
-    .perks-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-
-    .perk-pill {
-      background: var(--bg-panel);
-      border: 1px solid var(--line);
-      color: var(--ink);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 6px 14px;
-      border-radius: 99px;
-    }
-
-    .avatar-picker {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
-      margin-bottom: 18px;
-    }
-
-    .avatar-circle {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: var(--bg-panel);
-      border: 1.5px solid var(--line-copper);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      color: var(--accent-copper);
-      cursor: pointer;
-    }
-
-    .avatar-handle {
-      font-size: 12px;
-      color: var(--accent-ice);
-      font-weight: 600;
     }
 
     .field-group {
@@ -656,7 +808,8 @@
       border-color: var(--accent-copper);
     }
 
-    .input-box input {
+    .input-box input,
+    .input-box select {
       flex: 1;
       background: transparent;
       border: none;
@@ -664,6 +817,12 @@
       font-size: 13px;
       outline: none;
       padding: 0 8px;
+      min-width: 0;
+    }
+
+    .input-box select option {
+      background: var(--bg-panel);
+      color: var(--ink);
     }
 
     .input-icon-btn {
@@ -672,15 +831,6 @@
       color: var(--ink-muted);
       font-size: 15px;
       cursor: pointer;
-    }
-
-    .strength-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      color: var(--ink-muted);
-      margin-top: 6px;
     }
 
     .remember-row {
@@ -784,13 +934,38 @@
       font-size: 12px;
       color: var(--ink-muted);
     }
+
+    .role-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 99px;
+      margin-bottom: 6px;
+      background: var(--accent-copper-soft);
+      color: var(--accent-copper);
+      border: 1px solid var(--line-copper);
+    }
+
+    .admin-user-row,
+    .video-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--line);
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
   </style>
 </head>
 <body>
 
-  <!-- هێدەرێ سەری -->
   <header class="topbar">
-    <div class="brand">
+    <div class="brand" onclick="openHomePage()" style="cursor:pointer;">
       <div class="brand-logo-box">
         <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M6 12L11.5 19L18 9L24.5 19L30 12L28 25H8L6 12Z" fill="#e06d44" stroke="#f1f5f9" stroke-width="1.4" stroke-linejoin="round"/>
@@ -805,131 +980,175 @@
     </div>
   </header>
 
-  <!-- لێگەڕیانا خێرا -->
-  <div id="searchWrap" class="search-wrap">
-    <input id="quickSearchInput" type="text" placeholder="لێگەڕیان د ناڤ PashaFLIM دا..." oninput="handleQuickSearch(this.value)">
+  <div id="homePageContainer">
+    <div id="searchWrap" class="search-wrap">
+      <input id="quickSearchInput" type="text" placeholder="لێگەڕیان د ناڤ PashaFLIM دا..." oninput="handleQuickSearch(this.value)">
+    </div>
+
+    <div class="cat-strip">
+      <div class="cat-pill active" onclick="pickCat(this, 'هەمی')">هەمی</div>
+      <div class="cat-pill" onclick="openCategoryPage('فلم')">فلم</div>
+      <div class="cat-pill" onclick="openCategoryPage('زنجیرە')">زنجیرە</div>
+      <div class="cat-pill" onclick="openCategoryPage('ئەنیمێ')">ئەنیمێ</div>
+      <div class="cat-pill" onclick="openCategoryPage('کۆلێکشن')">کۆلێکشن</div>
+      <div class="cat-pill" onclick="openCategoryPage('کارتۆن')">کارتۆن</div>
+    </div>
+
+    <section class="spotlight">
+      <div class="spotlight-tag" id="spotlightTag">بەشێ سەرەکی • PashaFLIM</div>
+      <h1 id="spotlightTitle">ناڤێ فلمێ سەرەکی ل ڤێرێ</h1>
+      <div class="spotlight-meta">
+        <span>کوالێتی</span>
+        <span>ساڵ</span>
+        <span>ڕەیتینگ</span>
+      </div>
+      <p id="spotlightDesc">جهێ ناساندن و کورتیا فلم یان زنجیرەیا هەلبژارتی — ب کەیفا خۆ پاشێ تژی بکە.</p>
+
+      <div id="spotlightVideoBox" class="test-video-box">
+        <video id="spotlightVideo" controls playsinline preload="metadata">
+          <source src="test.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <div class="spotlight-actions">
+        <button class="btn-copper" onclick="openPrimaryDetailPage()">▶ دیتنا فلمی</button>
+        <button class="btn-slate" onclick="toggleSpotlightVideo()">تاقیکرنا ڤیدیۆیێ</button>
+        <button class="btn-slate" onclick="openPrimaryDetailPage()">زانیاری زیاتر</button>
+      </div>
+    </section>
+
+    <div class="member-strip" onclick="openVipModal()">
+      <div>
+        <h3>ئەندامەتیا تایبەت</h3>
+        <p>پەخشا بێی ڕیکلام بۆ مۆبایل و شاشەیان</p>
+      </div>
+      <div class="member-badge">پلانێن VIP</div>
+    </div>
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2>ئەڤڕۆ ئیڤاری تە حەز ژ چ یە؟</h2>
+      </div>
+      <div class="mood-chips">
+        <div class="mood-chip active" onclick="pickMood(this)">هەمی</div>
+        <div class="mood-chip" onclick="pickMood(this)">ئاکشن و هەیەجان</div>
+        <div class="mood-chip" onclick="pickMood(this)">ڕۆمانسی</div>
+        <div class="mood-chip" onclick="pickMood(this)">نهێنی و ترس</div>
+        <div class="mood-chip" onclick="pickMood(this)">دراما</div>
+      </div>
+      <div class="empty-box" id="moodEmptyBox">هیشتا چ فلم ل ڤی بەشی نەهاتینە زێدەکرن</div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2>فلمێن ترێند و ڤیدیۆ</h2>
+        <button class="sec-more" onclick="openCategoryPage('فلم')">هەمی ‹</button>
+      </div>
+      <div id="moviesGrid" class="row-slots">
+        <div class="empty-card" onclick="openCategoryPage('فلم')"><b>+</b><span>ڤالا</span></div>
+        <div class="empty-card" onclick="openCategoryPage('فلم')"><b>+</b><span>ڤالا</span></div>
+        <div class="empty-card" onclick="openCategoryPage('فلم')"><b>+</b><span>ڤالا</span></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2>نویترین زنجیرە</h2>
+        <button class="sec-more" onclick="openCategoryPage('زنجیرە')">هەمی ‹</button>
+      </div>
+      <div id="seriesGrid" class="row-slots">
+        <div class="empty-card" onclick="openCategoryPage('زنجیرە')"><b>+</b><span>ڤالا</span></div>
+        <div class="empty-card" onclick="openCategoryPage('زنجیرە')"><b>+</b><span>ڤالا</span></div>
+        <div class="empty-card" onclick="openCategoryPage('زنجیرە')"><b>+</b><span>ڤالا</span></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2>ئەنیمێ و بەش</h2>
+        <button class="sec-more" onclick="openCategoryPage('ئەنیمێ')">هەمی ‹</button>
+      </div>
+      <div id="animeGrid" class="row-slots">
+        <div class="empty-card" onclick="openCategoryPage('ئەنیمێ')"><b>+</b><span>ئەنیمێ</span></div>
+        <div class="empty-card" onclick="openCategoryPage('فلم')"><b>+</b><span>فلم</span></div>
+        <div class="empty-card" onclick="openCategoryPage('زنجیرە')"><b>+</b><span>زنجیرە</span></div>
+      </div>
+      <div class="two-cols">
+        <div class="col-box" onclick="openCategoryPage('فلم')">پەڕەیا فلمان</div>
+        <div class="col-box" onclick="openCategoryPage('ئەنیمێ')">پەڕەیا ئەنیمێ</div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2>نویترین کۆمێنت</h2>
+      </div>
+      <div class="empty-box">هیشتا چ کۆمێنت نینن</div>
+    </section>
   </div>
 
-  <!-- هێڵا بەشان -->
-  <div class="cat-strip">
-    <div class="cat-pill active" onclick="pickCat(this, 'هەمی')">هەمی</div>
-    <div class="cat-pill" onclick="pickCat(this, 'فلم')">فلم</div>
-    <div class="cat-pill" onclick="pickCat(this, 'زنجیرە')">زنجیرە</div>
-    <div class="cat-pill" onclick="pickCat(this, 'ئەنیمێ')">ئەنیمێ</div>
-    <div class="cat-pill" onclick="pickCat(this, 'کۆلێکشن')">کۆلێکشن</div>
-    <div class="cat-pill" onclick="pickCat(this, 'کارتۆن')">کارتۆن</div>
-    <div class="cat-pill" onclick="pickCat(this, 'ڕیزبەندی')">ڕیزبەندی</div>
+  <div id="categoryArchivePage" class="subpage-view">
+    <div class="detail-back-bar">
+      <button type="button" class="btn-slate" style="flex:0 0 auto; padding:8px 14px;" onclick="openHomePage()">← زڤڕین بۆ دەستپێکێ</button>
+      <span id="archiveCatTag" class="spotlight-tag" style="margin-bottom:0;">بەش</span>
+    </div>
+
+    <div class="section-banner-card">
+      <h1 id="archiveCatTitle">پەڕەیا بەشێ</h1>
+      <p id="archiveCatDesc">هەمی بەرهەمێن هەلبژارتی ل ڤێ پەڕەیێ دا.</p>
+    </div>
+
+    <div id="archiveItemsGrid" class="row-slots"></div>
   </div>
 
-  <!-- شاشەیا سەرەکی (ڤالا بۆ تژیکرنێ) -->
-  <section class="spotlight">
-    <div class="spotlight-tag" id="spotlightTag">بەشێ سەرەکی • ڤالا</div>
-    <h1 id="spotlightTitle">ناڤێ فلمێ سەرەکی ل ڤێرێ</h1>
-    <div class="spotlight-meta">
-      <span>کوالێتی</span>
-      <span>ساڵ</span>
-      <span>ڕەیتینگ</span>
+  <div id="movieDetailPage" class="subpage-view">
+    <div class="detail-back-bar">
+      <button type="button" class="btn-slate" style="flex:0 0 auto; padding:8px 14px;" onclick="openHomePage()">← زڤڕین بۆ دەستپێکێ</button>
+      <span id="detailCatBadge" class="spotlight-tag" style="margin-bottom:0;">فلم</span>
     </div>
-    <p>جهێ ناساندن و کورتیا فلم یان زنجیرەیا هەلبژارتی — ب کەیفا خۆ پاشێ تژی بکە.</p>
-    <div class="spotlight-actions">
-      <button class="btn-copper" onclick="openInfoModal('پەخشا فلمی', 'هیشتا چ فلم نەهاتییە بارکرن بۆ دیتنێ.')">▶ دیتنا فلمی</button>
-      <button class="btn-slate" onclick="openInfoModal('زانیاری زیاتر', 'زانیاری و کورتیا فلمی ل ڤێرێ دێ هێنە نیشاندان پشتی زێدەکرنا فلمی.')">زانیاری زیاتر</button>
-    </div>
-  </section>
 
-  <!-- ئەندامەتیا تایبەت -->
-  <div class="member-strip" onclick="openVipModal()">
-    <div>
-      <h3>ئەندامەتیا تایبەت</h3>
-      <p>پەخشا بێی ڕیکلام بۆ مۆبایل و شاشەیان</p>
+    <div class="detail-hero">
+      <div id="detailPosterBox" class="detail-poster-box">
+        <span class="media-poster-fallback">P</span>
+      </div>
+      <h1 id="detailTitle" class="detail-title">ناڤێ فلمی</h1>
+      <div class="detail-chips">
+        <span id="detailYearChip">ساڵ: -</span>
+        <span id="detailRatingChip">ڕەیتینگ: -</span>
+        <span id="detailQualityChip">Full HD</span>
+      </div>
+      <p id="detailDesc" class="detail-story">کورتیا چیرۆک و زانیاریێن فلمی.</p>
+
+      <button type="button" class="submit-main-btn" onclick="toggleDetailPlayer()">▶ بینینا فلمی / ڤیدیۆیێ</button>
+
+      <div id="detailPlayerWrap" class="detail-player-wrap">
+        <video id="detailVideoPlayer" controls playsinline preload="metadata">
+          <source id="detailVideoSource" src="test.mp4" type="video/mp4">
+        </video>
+      </div>
     </div>
-    <div class="member-badge">پلانێن VIP</div>
   </div>
 
-  <!-- ئەڤڕۆ ئیڤاری تە حەز ژ چ یە؟ -->
-  <section class="sec">
-    <div class="sec-head">
-      <h2>ئەڤڕۆ ئیڤاری تە حەز ژ چ یە؟</h2>
-    </div>
-    <div class="mood-chips">
-      <div class="mood-chip active" onclick="pickMood(this)">هەمی</div>
-      <div class="mood-chip" onclick="pickMood(this)">ئاکشن و هەیەجان</div>
-      <div class="mood-chip" onclick="pickMood(this)">ڕۆمانسی</div>
-      <div class="mood-chip" onclick="pickMood(this)">نهێنی و ترس</div>
-      <div class="mood-chip" onclick="pickMood(this)">دراما</div>
-    </div>
-    <div class="empty-box" id="moodEmptyBox">هیشتا چ فلم ل ڤی بەشی نەهاتینە زێدەکرن</div>
-  </section>
-
-  <!-- فلمێن ترێند -->
-  <section class="sec">
-    <div class="sec-head">
-      <h2>فلمێن ترێند</h2>
-      <button class="sec-more" onclick="openInfoModal('فلمێن ترێند', 'هیشتا چ فلمێن ترێند نەهاتینە زێدەکرن.')">هەمی ‹</button>
-    </div>
-    <div class="row-slots">
-      <div class="empty-card"><b>+</b><span>ڤالا</span></div>
-      <div class="empty-card"><b>+</b><span>ڤالا</span></div>
-      <div class="empty-card"><b>+</b><span>ڤالا</span></div>
-    </div>
-  </section>
-
-  <!-- نویترین زنجیرە -->
-  <section class="sec">
-    <div class="sec-head">
-      <h2>نویترین زنجیرە</h2>
-      <button class="sec-more" onclick="openInfoModal('نویترین زنجیرە', 'هیشتا چ زنجیرە نەهاتینە زێدەکرن.')">هەمی ‹</button>
-    </div>
-    <div class="row-slots">
-      <div class="empty-card"><b>+</b><span>ڤالا</span></div>
-      <div class="empty-card"><b>+</b><span>ڤالا</span></div>
-      <div class="empty-card"><b>+</b><span>ڤالا</span></div>
-    </div>
-  </section>
-
-  <!-- زنجیرە فلم و ژانرێن سەرەکی -->
-  <section class="sec">
-    <div class="sec-head">
-      <h2>زنجیرە فلم و بەش</h2>
-      <button class="sec-more" onclick="openInfoModal('زنجیرە فلم', 'جهێ کۆلێکشن و زنجیرە فلمان هێشتا ڤالا یە.')">هەمی ‹</button>
-    </div>
-    <div class="empty-box">جهێ کۆلێکشن و زنجیرە فلمان — ڤالا</div>
-    <div class="two-cols">
-      <div class="col-box" onclick="openInfoModal('دراما', 'بەشێ درامایێ — ڤالا')">دراما</div>
-      <div class="col-box" onclick="openInfoModal('ئەنیمەیشن', 'بەشێ ئەنیماسیۆنێ — ڤالا')">ئەنیمەیشن</div>
-    </div>
-  </section>
-
-  <!-- نویترین کۆمێنت -->
-  <section class="sec">
-    <div class="sec-head">
-      <h2>نویترین کۆمێنت</h2>
-    </div>
-    <div class="empty-box">هیشتا چ کۆمێنت نینن</div>
-  </section>
-
-  <!-- بارێ خوارێ -->
   <nav class="bottom-dock">
-    <div class="dock-item active" onclick="setDockActive(this); window.scrollTo({top:0, behavior:'smooth'})">
+    <div id="dockHome" class="dock-item active" onclick="setDockActive('dockHome'); openHomePage()">
       <span>🏠</span>
       <span>دەستپێک</span>
     </div>
-    <div class="dock-item" onclick="setDockActive(this); openInfoModal('فلم', 'بەشێ فلمان — ڤالا')">
+    <div id="dockMovies" class="dock-item" onclick="setDockActive('dockMovies'); openCategoryPage('فلم')">
       <span>🎬</span>
       <span>فلم</span>
     </div>
-    <div class="dock-search" onclick="toggleSearchFocus()">🔍</div>
-    <div class="dock-item" onclick="setDockActive(this); openInfoModal('زنجیرە', 'بەشێ زنجیرەیان — ڤالا')">
+    <div class="dock-search" onclick="openHomePage(); toggleSearchFocus()">🔍</div>
+    <div id="dockSeries" class="dock-item" onclick="setDockActive('dockSeries'); openCategoryPage('زنجیرە')">
       <span>📺</span>
       <span>زنجیرە</span>
     </div>
-    <div class="dock-item" onclick="toggleDrawer(true)">
-      <span>•••</span>
-      <span>زیاتر</span>
+    <div id="dockAnime" class="dock-item" onclick="setDockActive('dockAnime'); openCategoryPage('ئەنیمێ')">
+      <span>⭐</span>
+      <span>ئەنیمێ</span>
     </div>
   </nav>
 
-  <!-- مێنۆیا تەنیشتێ -->
   <div id="backdrop" class="backdrop" onclick="toggleDrawer(false)"></div>
   <aside id="drawer" class="drawer">
     <div class="drawer-head">
@@ -946,43 +1165,35 @@
     </div>
 
     <div class="drawer-menu">
-      <div class="drawer-item" onclick="drawerNavigate('ترێند')"><span>📈 ترێند</span><span>‹</span></div>
+      <div class="drawer-item" onclick="toggleDrawer(false); openCategoryPage('فلم')"><span>🎬 پەڕەیا فلمان</span><span>‹</span></div>
+      <div class="drawer-item" onclick="toggleDrawer(false); openCategoryPage('زنجیرە')"><span>📺 پەڕەیا زنجیرەیان</span><span>‹</span></div>
+      <div class="drawer-item" onclick="toggleDrawer(false); openCategoryPage('ئەنیمێ')"><span>⭐ پەڕەیا ئەنیمێ</span><span>‹</span></div>
       <div class="drawer-item" onclick="drawerNavigate('کۆلێکشن')"><span>📁 کۆلێکشن</span><span>‹</span></div>
-      <div class="drawer-item" onclick="drawerNavigate('درامایا کۆری')"><span>📺 درامایا کۆری</span><span>‹</span></div>
-      <div class="drawer-item" onclick="drawerNavigate('ئەنیمێ')"><span>⭐ ئەنیمێ</span><span>‹</span></div>
-      <div class="drawer-item" onclick="drawerNavigate('کارتۆن')"><span>🧸 کارتۆن</span><span>‹</span></div>
       <div class="drawer-item" onclick="drawerNavigate('وەرگێڕ')"><span>🌐 وەرگێڕ</span><span>‹</span></div>
-      <div class="drawer-item" onclick="drawerNavigate('فاکت')"><span>📑 فاکت</span><span>‹</span></div>
       <div class="drawer-item" onclick="drawerNavigate('داخوازی')"><span>➕ داخوازی</span><span>‹</span></div>
-      <div class="drawer-item" onclick="drawerNavigate('ئەڤ شەڤە دێ چ دیتن؟')"><span>🕒 ئەڤ شەڤە دێ چ دیتن؟</span><span>‹</span></div>
     </div>
   </aside>
 
-  <!-- پەنجەرەیا چوونا ژوور و تۆمارکرنێ -->
   <div id="authOverlay" class="auth-overlay" onclick="closeAuth(event)">
     <div class="auth-card" onclick="event.stopPropagation()">
       <div class="auth-top-bar">
         <button class="icon-btn" onclick="closeAuth()">✕</button>
       </div>
 
-      <!-- فۆرما چوونا ژوورێ -->
       <div id="loginView">
         <h2 class="auth-title">چوونا ژوور</h2>
         <p class="auth-subtitle">بەخێرهاتی بۆ <b>PashaFLIM</b></p>
 
         <div class="field-group">
-          <label class="field-label">ئیمێل / ناڤێ بەکارهێنەری / ژمارا مۆبایلی</label>
+          <label class="field-label">ئیمێل / ناڤێ بەکارهێنەری</label>
           <div class="input-box">
-            <input id="loginUser" type="text" placeholder="ئیمێل، ناڤ یان مۆبایل">
+            <input id="loginUser" type="text" placeholder="ئیمێل یان ناڤ">
             <span>👤</span>
           </div>
         </div>
 
         <div class="field-group">
-          <div class="field-row-between">
-            <label class="field-label" style="margin-bottom:0;">پەیڤا نهێنی</label>
-            <button type="button" class="forgot-link" onclick="showAuthMessage('ناردنا لینکا گوهۆڕینا پەیڤا نهێنی ل ڕووکاری ئامادەیە')">پەیڤا نهێنی ژبیرڤەچوویە؟</button>
-          </div>
+          <label class="field-label">پەیڤا نهێنی</label>
           <div class="input-box">
             <input id="loginPass" type="password" placeholder="••••••••">
             <button type="button" class="input-icon-btn" onclick="togglePass('loginPass')">👁</button>
@@ -997,53 +1208,34 @@
 
         <button type="button" class="submit-main-btn" onclick="handleLogin()">چوونا ژوور ←</button>
 
-        <div class="divider-or">یان ل ڕێکەیا</div>
-
-        <button type="button" class="google-btn" onclick="showAuthMessage('دوگمەیا چوونا ژوورێ ب Google ل ڕووکاری دانایە')">
-          <span>G</span>
-          <span>بەردەوامبوون ب Google</span>
-        </button>
-
         <div class="switch-auth-text">
           هەژمارا تە نینە؟
           <button type="button" class="switch-auth-link" onclick="switchAuthView('register')">دروستکرنا هەژمارەکا نوو</button>
         </div>
       </div>
 
-      <!-- فۆرما تۆمارکرنێ -->
       <div id="registerView" style="display:none;">
         <h2 class="auth-title">تۆمارکرن</h2>
         <p class="auth-subtitle">هەژمارەکێ ل <b>PashaFLIM</b> چێ بکە</p>
 
-        <div class="perks-list">
-          <div class="perk-pill">★ کوالێتی سینەمایی 4K</div>
-          <div class="perk-pill">🔖 کۆمەڵە و لیستی تایبەت</div>
-          <div class="perk-pill">💬 گفتوگۆ و هەڵسەنگاندن</div>
-        </div>
-
-        <div class="avatar-picker">
-          <div class="avatar-circle" onclick="showAuthMessage('جهێ هەلبژارتنا وێنەیێ پڕۆفایلێ')">+</div>
-          <div class="avatar-handle">@username</div>
-        </div>
-
         <div class="field-group">
           <label class="field-label">ناڤێ سیانی</label>
           <div class="input-box">
-            <input id="regFullName" type="text" placeholder="ناڤێ خۆ بنڤیسە" oninput="updateHandle()">
+            <input id="regFullName" type="text" placeholder="ناڤێ خۆ بنڤیسە">
             <span>👤</span>
           </div>
         </div>
 
         <div class="field-group">
-          <label class="field-label">ناڤێ بەکارهێنەری (Username)</label>
+          <label class="field-label">ناڤێ بەکارهێنەری</label>
           <div class="input-box">
-            <input id="regUsername" type="text" placeholder="username" oninput="updateHandle()">
+            <input id="regUsername" type="text" placeholder="username">
             <span>@</span>
           </div>
         </div>
 
         <div class="field-group">
-          <label class="field-label">ئیمێل (Email)</label>
+          <label class="field-label">ئیمێل</label>
           <div class="input-box">
             <input id="regEmail" type="email" placeholder="example@mail.com">
             <span>✉️</span>
@@ -1051,31 +1243,11 @@
         </div>
 
         <div class="field-group">
-          <label class="field-label">ژمارا مۆبایلی</label>
-          <div class="input-box">
-            <input id="regPhone" type="tel" placeholder="0750XXXXXXX">
-            <span>📞</span>
-          </div>
-        </div>
-
-        <div class="field-group">
-          <label class="field-label">بەرواری لەدایکبوون</label>
-          <div class="input-box">
-            <input id="regBirth" type="date">
-            <span>📅</span>
-          </div>
-        </div>
-
-        <div class="field-group">
           <label class="field-label">پەیڤا نهێنی</label>
           <div class="input-box">
-            <input id="regPass" type="password" placeholder="••••••••" oninput="checkStrength()">
+            <input id="regPass" type="password" placeholder="••••••••">
             <button type="button" class="input-icon-btn" onclick="togglePass('regPass')">👁</button>
             <span>🔒</span>
-          </div>
-          <div class="strength-row">
-            <span>هێزا پەیڤا نهێنی:</span>
-            <span id="strengthText">-</span>
           </div>
         </div>
 
@@ -1090,24 +1262,86 @@
 
         <button type="button" class="submit-main-btn" onclick="handleRegister()">تەواوکردنی تۆماربوون ✓</button>
 
-        <div class="divider-or">یان ل ڕێکەیا</div>
-
-        <button type="button" class="google-btn" onclick="showAuthMessage('دوگمەیا تۆمارکرنێ ب Google ل ڕووکاری دانایە')">
-          <span>G</span>
-          <span>بەردەوامبوون ب Google</span>
-        </button>
-
         <div class="switch-auth-text">
           بەری نوکە هەژمار دروستکریە؟
           <button type="button" class="switch-auth-link" onclick="switchAuthView('login')">چوونا ژوور</button>
         </div>
       </div>
 
-      <!-- پەنجەرەیا پلانێن VIP -->
+      <div id="rolePanelView" style="display:none;">
+        <h2 class="auth-title">پانێلا دەستهەڵاتان</h2>
+        <p class="auth-subtitle" id="rolePanelSub">زێدەکرنا فلم، زنجیرە و ئەنیمێ</p>
+
+        <div class="plan-box featured">
+          <h4>زێدەکرنا بەرهەمەکا نوو</h4>
+          <p style="margin-bottom:10px;">پۆستەر و ڤیدیۆیێ ژ مۆبایلێ یان ب لینک/فایل دانی:</p>
+
+          <div class="field-label">ناڤێ فلمی / زنجیرەیێ / ئەنیمێیێ</div>
+          <div class="input-box" style="margin-bottom:10px;">
+            <input id="newMediaTitleInput" type="text" placeholder="ناڤی بنڤیسە">
+          </div>
+
+          <div class="field-label">بەش</div>
+          <div class="input-box" style="margin-bottom:10px;">
+            <select id="newMediaCategorySelect">
+              <option value="فلم">فلم</option>
+              <option value="زنجیرە">زنجیرە</option>
+              <option value="ئەنیمێ">ئەنیمێ</option>
+            </select>
+          </div>
+
+          <div class="field-label">ساڵ و ڕەیتینگ</div>
+          <div class="input-box" style="margin-bottom:10px;">
+            <input id="newMediaYearInput" type="text" placeholder="ساڵ (وەک 2026)">
+          </div>
+          <div class="input-box" style="margin-bottom:10px;">
+            <input id="newMediaRatingInput" type="text" placeholder="ڕەیتینگ (وەک 8.5)">
+          </div>
+
+          <div class="field-label">هەلبژارتنا وێنەیێ پۆستەری ژ مۆبایلێ</div>
+          <div class="input-box" style="margin-bottom:10px;">
+            <input id="newPosterFileInput" type="file" accept="image/*" onchange="handleLocalPosterPick(this)">
+          </div>
+
+          <div class="field-label">یان لینک / ناڤێ فایلێ پۆستەری</div>
+          <div class="input-box" style="margin-bottom:10px;">
+            <input id="newMediaPosterInput" type="text" placeholder="poster.jpg یان https://...">
+          </div>
+
+          <div class="field-label">هەلبژارتنا ڤیدیۆیێ ژ مۆبایلێ</div>
+          <div class="input-box" style="margin-bottom:10px;">
+            <input id="newMediaFileInput" type="file" accept="video/*" onchange="handleLocalVideoPick(this)">
+          </div>
+
+          <div class="field-label">یان لینک / ناڤێ فایلێ ڤیدیۆیێ (وەک test.mp4)</div>
+          <div class="input-box" style="margin-bottom:10px;">
+            <input id="newMediaSrcInput" type="text" placeholder="test.mp4 یان https://...">
+          </div>
+
+          <div class="field-label">کورتیا چیرۆکێ</div>
+          <div class="input-box" style="margin-bottom:10px;">
+            <input id="newMediaDescInput" type="text" placeholder="کورتیەک ل سەر چیرۆکێ">
+          </div>
+
+          <button type="button" class="submit-main-btn" onclick="addNewMediaItem()">زێدەکرن ✓</button>
+        </div>
+
+        <div class="plan-box">
+          <h4>لیستا بەرهەمێن زێدەکری</h4>
+          <div id="savedMediaList" style="margin-top:8px;"></div>
+        </div>
+
+        <div id="ownerAdminsSection" class="plan-box" style="display:none;">
+          <h4>بەڕێوەبرنا ئەدمینان (تەنێ بۆ Owner)</h4>
+          <div id="usersRoleList" style="margin-top:8px;"></div>
+        </div>
+
+        <button type="button" class="btn-slate" style="width:100%;" onclick="closeAuth()">گرتن</button>
+      </div>
+
       <div id="vipView" style="display:none;">
         <h2 class="auth-title">ئەندامەتیا VIP</h2>
         <p class="auth-subtitle">پلانێن شاهانە یێن <b>PashaFLIM</b></p>
-
         <div class="plan-box">
           <h4>پلانا مانگانە</h4>
           <p>پەخشا بێی ڕیکلام و کوالێتیا HD / Full HD</p>
@@ -1119,7 +1353,6 @@
         <button type="button" class="submit-main-btn" onclick="closeAuth()">باشە</button>
       </div>
 
-      <!-- پەنجەرەیا زانیاری و پەیامێن بەشان -->
       <div id="infoView" style="display:none;">
         <h2 class="auth-title" id="infoModalTitle">بەش</h2>
         <p class="auth-subtitle" id="infoModalBody">زانیاری</p>
@@ -1131,6 +1364,356 @@
   </div>
 
   <script>
+    const USERS_KEY = "pashaflim_users_v1";
+    const SESSION_KEY = "pashaflim_active_user_v1";
+    const MEDIA_LIST_KEY = "pashaflim_media_items_v1";
+    let pickedLocalVideoUrl = "";
+    let pickedLocalPosterDataUrl = "";
+    let currentDetailItem = null;
+
+    function isOwnerAccount(acc) {
+      if (!acc) return false;
+      const e = (acc.email || "").trim().toLowerCase();
+      const u = (acc.username || "").trim().toLowerCase();
+      const n = (acc.fullName || "").trim().toLowerCase();
+      return (
+        acc.role === "owner" ||
+        e.includes("mohammaddindar") ||
+        u.includes("mohammaddindar") ||
+        u === "r6gnar" ||
+        n.includes("mohammad dindar")
+      );
+    }
+
+    function normalizeRole(acc) {
+      if (!acc) return "user";
+      if (isOwnerAccount(acc)) return "owner";
+      return acc.role === "admin" ? "admin" : "user";
+    }
+
+    function getMediaItems() {
+      try {
+        const items = JSON.parse(localStorage.getItem(MEDIA_LIST_KEY) || "[]");
+        return Array.isArray(items) ? items : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveMediaItems(items) {
+      try {
+        localStorage.setItem(MEDIA_LIST_KEY, JSON.stringify(items));
+      } catch (e) {
+        showAuthMessage("وێنەیێ پۆستەری زۆر مەزن بوو بۆ سەیڤکرنێ؛ وێنەیەکێ بچووکتر یان لینک دانی.");
+      }
+    }
+
+    function getPrimaryMedia() {
+      const items = getMediaItems();
+      if (items.length > 0) return items[0];
+      return {
+        id: "default_test",
+        title: "پەخشا فلمی (test.mp4)",
+        category: "فلم",
+        year: "2026",
+        rating: "8.5",
+        poster: "",
+        src: "test.mp4",
+        desc: "تاقیکرنا ڤیدیۆیا test.mp4 ل ناڤ PashaFLIM."
+      };
+    }
+
+    function hideAllMainPages() {
+      document.getElementById("homePageContainer").style.display = "none";
+      document.getElementById("categoryArchivePage").classList.remove("show");
+      document.getElementById("movieDetailPage").classList.remove("show");
+    }
+
+    function openHomePage() {
+      stopAllVideos();
+      hideAllMainPages();
+      document.getElementById("homePageContainer").style.display = "block";
+      setDockActive("dockHome");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openCategoryPage(categoryName) {
+      stopAllVideos();
+      hideAllMainPages();
+
+      const archiveEl = document.getElementById("categoryArchivePage");
+      archiveEl.classList.add("show");
+
+      document.getElementById("archiveCatTag").textContent = categoryName;
+      document.getElementById("archiveCatTitle").textContent = `پەڕەیا ${categoryName}`;
+      document.getElementById("archiveCatDesc").textContent = `هەمی بەرهەمێن هەلبژارتی د بەشێ "${categoryName}" دا.`;
+
+      if (categoryName === "فلم") setDockActive("dockMovies");
+      else if (categoryName === "زنجیرە") setDockActive("dockSeries");
+      else if (categoryName === "ئەنیمێ") setDockActive("dockAnime");
+
+      const all = getMediaItems();
+      const filtered = all.filter(m => m.category === categoryName);
+      const grid = document.getElementById("archiveItemsGrid");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-card" onclick="openRolePanelIfAllowed()"><b>+</b><span>بەتاڵ</span></div>
+          <div class="empty-card" onclick="openRolePanelIfAllowed()"><b>+</b><span>بەتاڵ</span></div>
+          <div class="empty-card" onclick="openRolePanelIfAllowed()"><b>+</b><span>بەتاڵ</span></div>
+        `;
+      } else {
+        grid.innerHTML = filtered.map(m => renderMediaCardHTML(m)).join("");
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openRolePanelIfAllowed() {
+      const active = getActiveUser();
+      if (active && (active.role === "owner" || active.role === "admin")) {
+        openRolePanel();
+      } else {
+        openInfoModal("بەشێ بەتاڵ", "هیشتا چ بەرهەمەک د ڤی بەشی دا نەهاتییە زێدەکرن.");
+      }
+    }
+
+    function openDetailPageByItem(item) {
+      currentDetailItem = item || getPrimaryMedia();
+      stopAllVideos();
+      hideAllMainPages();
+
+      const detailEl = document.getElementById("movieDetailPage");
+      detailEl.classList.add("show");
+
+      document.getElementById("detailCatBadge").textContent = currentDetailItem.category || "فلم";
+      document.getElementById("detailTitle").textContent = currentDetailItem.title || "ناڤێ فلمی";
+      document.getElementById("detailYearChip").textContent = `ساڵ: ${currentDetailItem.year || "-"}`;
+      document.getElementById("detailRatingChip").textContent = `IMDb: ${currentDetailItem.rating || "-"}`;
+      document.getElementById("detailDesc").textContent = currentDetailItem.desc || "کورتیا چیرۆک و زانیاریێن فلمی.";
+
+      const posterBox = document.getElementById("detailPosterBox");
+      if (currentDetailItem.poster) {
+        posterBox.innerHTML = `<img src="${currentDetailItem.poster}" alt="${currentDetailItem.title}">`;
+      } else {
+        const firstLetter = (currentDetailItem.title || "P").trim().charAt(0) || "P";
+        posterBox.innerHTML = `<span class="media-poster-fallback">${firstLetter}</span>`;
+      }
+
+      const playerWrap = document.getElementById("detailPlayerWrap");
+      playerWrap.classList.remove("show");
+      const vid = document.getElementById("detailVideoPlayer");
+      const srcEl = document.getElementById("detailVideoSource");
+      if (srcEl) srcEl.src = currentDetailItem.src || "test.mp4";
+      if (vid) {
+        vid.pause();
+        vid.load();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openDetailPageById(id) {
+      const items = getMediaItems();
+      const found = items.find(m => String(m.id) === String(id)) || getPrimaryMedia();
+      openDetailPageByItem(found);
+    }
+
+    function openPrimaryDetailPage() {
+      openDetailPageByItem(getPrimaryMedia());
+    }
+
+    function toggleDetailPlayer() {
+      if (!currentDetailItem) return;
+      const wrap = document.getElementById("detailPlayerWrap");
+      const vid = document.getElementById("detailVideoPlayer");
+      const srcEl = document.getElementById("detailVideoSource");
+      if (srcEl) srcEl.src = currentDetailItem.src || "test.mp4";
+      wrap.classList.add("show");
+      if (vid) {
+        vid.load();
+        vid.play().catch(() => {});
+      }
+    }
+
+    function renderMediaCardHTML(m) {
+      const firstChar = (m.title || "P").trim().charAt(0) || "P";
+      return `
+        <div class="media-card" onclick="openDetailPageById('${m.id}')">
+          <div class="media-poster">
+            ${m.poster
+              ? `<img src="${m.poster}" alt="${m.title}">`
+              : `<span class="media-poster-fallback">${firstChar}</span>`
+            }
+          </div>
+          <div class="media-card-body">
+            <span class="media-card-type">${m.category}</span>
+            <div class="media-card-title">${m.title}</div>
+            <div class="media-card-sub">${m.year || ""} ${m.rating ? "• ★ " + m.rating : ""}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMediaSections() {
+      const items = getMediaItems();
+      const primary = getPrimaryMedia();
+
+      const sTitle = document.getElementById("spotlightTitle");
+      const sDesc = document.getElementById("spotlightDesc");
+      const sVid = document.getElementById("spotlightVideo");
+      if (sTitle) sTitle.textContent = primary.title;
+      if (sDesc) sDesc.textContent = primary.desc || `بەش: ${primary.category}`;
+      if (sVid) {
+        const srcEl = sVid.querySelector("source");
+        if (srcEl) srcEl.src = primary.src || "test.mp4";
+        sVid.load();
+      }
+
+      const moviesGrid = document.getElementById("moviesGrid");
+      const seriesGrid = document.getElementById("seriesGrid");
+      const animeGrid = document.getElementById("animeGrid");
+
+      const movieItems = items.filter(m => m.category === "فلم");
+      const seriesItems = items.filter(m => m.category === "زنجیرە");
+      const animeItems = items.filter(m => m.category === "ئەنیمێ");
+
+      if (moviesGrid) {
+        moviesGrid.innerHTML = movieItems.length === 0
+          ? `<div class="empty-card" onclick="openCategoryPage('فلم')"><b>+</b><span>ڤالا</span></div>
+             <div class="empty-card" onclick="openCategoryPage('فلم')"><b>+</b><span>ڤالا</span></div>
+             <div class="empty-card" onclick="openCategoryPage('فلم')"><b>+</b><span>ڤالا</span></div>`
+          : movieItems.slice(0, 6).map(m => renderMediaCardHTML(m)).join("");
+      }
+
+      if (seriesGrid) {
+        seriesGrid.innerHTML = seriesItems.length === 0
+          ? `<div class="empty-card" onclick="openCategoryPage('زنجیرە')"><b>+</b><span>ڤالا</span></div>
+             <div class="empty-card" onclick="openCategoryPage('زنجیرە')"><b>+</b><span>ڤالا</span></div>
+             <div class="empty-card" onclick="openCategoryPage('زنجیرە')"><b>+</b><span>ڤالا</span></div>`
+          : seriesItems.slice(0, 6).map(m => renderMediaCardHTML(m)).join("");
+      }
+
+      if (animeGrid) {
+        animeGrid.innerHTML = animeItems.length === 0
+          ? `<div class="empty-card" onclick="openCategoryPage('ئەنیمێ')"><b>+</b><span>ئەنیمێ</span></div>
+             <div class="empty-card" onclick="openCategoryPage('فلم')"><b>+</b><span>فلم</span></div>
+             <div class="empty-card" onclick="openCategoryPage('زنجیرە')"><b>+</b><span>زنجیرە</span></div>`
+          : animeItems.slice(0, 6).map(m => renderMediaCardHTML(m)).join("");
+      }
+
+      const savedListEl = document.getElementById("savedMediaList");
+      if (savedListEl) {
+        if (items.length === 0) {
+          savedListEl.innerHTML = `<p style="color:var(--ink-muted);">هیشتا چ بەرهەمەک نەهاتییە زێدەکرن.</p>`;
+        } else {
+          savedListEl.innerHTML = items.map(m => `
+            <div class="video-item-row">
+              <div>
+                <strong>${m.title}</strong><br>
+                <span style="color:var(--accent-ice);">بەش: ${m.category}</span>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn-slate" style="padding:5px 9px;font-size:11px;min-width:auto;" onclick="closeAuth(); openDetailPageById('${m.id}')">ڤەکە</button>
+                <button type="button" class="btn-slate" style="padding:5px 9px;font-size:11px;min-width:auto;" onclick="deleteMediaItem('${m.id}')">✕</button>
+              </div>
+            </div>
+          `).join("");
+        }
+      }
+    }
+
+    function handleLocalPosterPick(inputEl) {
+      const file = inputEl && inputEl.files && inputEl.files[0];
+      if (!file) {
+        pickedLocalPosterDataUrl = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        pickedLocalPosterDataUrl = ev.target && ev.target.result ? ev.target.result : "";
+        showAuthMessage(`پۆستەرێ "${file.name}" هاتە هەلبژارتن.`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleLocalVideoPick(inputEl) {
+      const file = inputEl && inputEl.files && inputEl.files[0];
+      if (!file) {
+        pickedLocalVideoUrl = "";
+        return;
+      }
+      pickedLocalVideoUrl = URL.createObjectURL(file);
+      const titleInput = document.getElementById("newMediaTitleInput");
+      if (titleInput && !titleInput.value.trim()) {
+        titleInput.value = file.name.replace(/\.[^/.]+$/, "");
+      }
+      showAuthMessage(`ڤیدیۆیا "${file.name}" هاتە هەلبژارتن.`);
+    }
+
+    function addNewMediaItem() {
+      const active = getActiveUser();
+      if (!active || (active.role !== "owner" && active.role !== "admin")) {
+        showAuthMessage("تەنێ Owner و Admin د شێن بەرهەمی زێدە بکەن.");
+        return;
+      }
+
+      const title = (document.getElementById("newMediaTitleInput").value || "").trim();
+      const category = document.getElementById("newMediaCategorySelect").value || "فلم";
+      const year = (document.getElementById("newMediaYearInput").value || "").trim();
+      const rating = (document.getElementById("newMediaRatingInput").value || "").trim();
+      const posterInput = (document.getElementById("newMediaPosterInput").value || "").trim();
+      const srcInput = (document.getElementById("newMediaSrcInput").value || "").trim();
+      const descInput = (document.getElementById("newMediaDescInput").value || "").trim();
+
+      const finalPoster = pickedLocalPosterDataUrl || posterInput || "";
+      const finalSrc = pickedLocalVideoUrl || srcInput || "test.mp4";
+
+      if (!title) {
+        showAuthMessage("هیڤیە ناڤی بنڤیسە.");
+        return;
+      }
+
+      const newItem = {
+        id: "vid_" + Date.now(),
+        title,
+        category,
+        year,
+        rating,
+        poster: finalPoster,
+        src: finalSrc,
+        desc: descInput || `زانیاری و پەخشا "${title}" د بەشێ ${category} دا.`
+      };
+
+      const items = getMediaItems();
+      items.unshift(newItem);
+      saveMediaItems(items);
+
+      document.getElementById("newMediaTitleInput").value = "";
+      document.getElementById("newMediaYearInput").value = "";
+      document.getElementById("newMediaRatingInput").value = "";
+      document.getElementById("newMediaPosterInput").value = "";
+      document.getElementById("newMediaSrcInput").value = "";
+      document.getElementById("newMediaDescInput").value = "";
+      const pFile = document.getElementById("newPosterFileInput");
+      const vFile = document.getElementById("newMediaFileInput");
+      if (pFile) pFile.value = "";
+      if (vFile) vFile.value = "";
+      pickedLocalPosterDataUrl = "";
+      pickedLocalVideoUrl = "";
+
+      renderMediaSections();
+      showAuthMessage(`"${title}" د بەشێ ${category} دا هاتە زێدەکرن!`);
+    }
+
+    function deleteMediaItem(id) {
+      const active = getActiveUser();
+      if (!active || (active.role !== "owner" && active.role !== "admin")) return;
+      const items = getMediaItems().filter(m => String(m.id) !== String(id));
+      saveMediaItems(items);
+      renderMediaSections();
+      showAuthMessage("هاتە ژێبرن.");
+    }
+
     function toggleDrawer(show) {
       document.getElementById('drawer').classList.toggle('open', show);
       document.getElementById('backdrop').classList.toggle('open', show);
@@ -1156,7 +1739,7 @@
     function pickCat(el, name) {
       document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
       el.classList.add('active');
-      document.getElementById('spotlightTag').textContent = `بەشێ ${name} • ڤالا`;
+      document.getElementById('spotlightTag').textContent = `بەشێ ${name} • PashaFLIM`;
     }
 
     function pickMood(el) {
@@ -1165,9 +1748,29 @@
       document.getElementById('moodEmptyBox').textContent = `بەشێ "${el.textContent}" — هیشتا چ فلم نەهاتینە زێدەکرن`;
     }
 
-    function setDockActive(el) {
+    function setDockActive(activeId) {
       document.querySelectorAll('.dock-item').forEach(d => d.classList.remove('active'));
-      el.classList.add('active');
+      const target = document.getElementById(activeId);
+      if (target) target.classList.add('active');
+    }
+
+    function stopAllVideos() {
+      const dVid = document.getElementById('detailVideoPlayer');
+      const sVid = document.getElementById('spotlightVideo');
+      if (dVid) dVid.pause();
+      if (sVid) sVid.pause();
+    }
+
+    function toggleSpotlightVideo() {
+      renderMediaSections();
+      const box = document.getElementById('spotlightVideoBox');
+      const vid = document.getElementById('spotlightVideo');
+      const isOpen = box.classList.toggle('show');
+      if (isOpen && vid) {
+        vid.load();
+      } else if (vid) {
+        vid.pause();
+      }
     }
 
     function hideAllAuthViews() {
@@ -1175,10 +1778,12 @@
       document.getElementById('registerView').style.display = 'none';
       document.getElementById('vipView').style.display = 'none';
       document.getElementById('infoView').style.display = 'none';
+      document.getElementById('rolePanelView').style.display = 'none';
       document.getElementById('authStatus').textContent = '';
     }
 
     function openAuth(view) {
+      stopAllVideos();
       toggleDrawer(false);
       hideAllAuthViews();
       if (view === 'login') {
@@ -1190,12 +1795,14 @@
     }
 
     function openVipModal() {
+      stopAllVideos();
       hideAllAuthViews();
       document.getElementById('vipView').style.display = 'block';
       document.getElementById('authOverlay').classList.add('show');
     }
 
     function openInfoModal(title, body) {
+      stopAllVideos();
       hideAllAuthViews();
       document.getElementById('infoModalTitle').textContent = title;
       document.getElementById('infoModalBody').textContent = body;
@@ -1203,9 +1810,81 @@
       document.getElementById('authOverlay').classList.add('show');
     }
 
+    function openRolePanel() {
+      const active = getActiveUser();
+      if (!active || (active.role !== "owner" && active.role !== "admin")) {
+        openInfoModal("دەستهەڵات نینە", "تەنێ Owner و Admin د شێن ڤێ پانێلێ ڤەکەن.");
+        return;
+      }
+      stopAllVideos();
+      toggleDrawer(false);
+      hideAllAuthViews();
+
+      document.getElementById("rolePanelSub").innerHTML =
+        `رۆڵێ تە: <b>${active.role.toUpperCase()}</b> (${active.fullName})`;
+
+      const ownerSec = document.getElementById("ownerAdminsSection");
+      if (active.role === "owner") {
+        ownerSec.style.display = "block";
+        renderUsersRoleList();
+      } else {
+        ownerSec.style.display = "none";
+      }
+
+      renderMediaSections();
+      document.getElementById("rolePanelView").style.display = "block";
+      document.getElementById("authOverlay").classList.add("show");
+    }
+
+    function renderUsersRoleList() {
+      const listEl = document.getElementById("usersRoleList");
+      if (!listEl) return;
+      const active = getActiveUser();
+      if (!active || active.role !== "owner") {
+        listEl.innerHTML = `<p style="color:var(--ink-muted);">تەنێ Owner د شێت ئەدمینان ب گوهۆڕیت.</p>`;
+        return;
+      }
+
+      const users = getSavedUsers();
+      listEl.innerHTML = users.map(u => {
+        const isSelfOwner = normalizeRole(u) === "owner";
+        const currentRole = normalizeRole(u);
+        const nextRole = currentRole === "admin" ? "user" : "admin";
+        const btnLabel = currentRole === "admin" ? "لادانا Admin" : "بکە Admin";
+        return `
+          <div class="admin-user-row">
+            <div>
+              <strong>${u.fullName}</strong> (@${u.username})<br>
+              <span style="color:var(--accent-ice);">رۆڵ: ${currentRole}</span>
+            </div>
+            ${isSelfOwner
+              ? `<span style="color:var(--accent-copper);font-weight:700;">Owner</span>`
+              : `<button type="button" class="btn-slate" style="padding:6px 10px;font-size:11px;min-width:auto;" onclick="toggleUserAdmin('${u.username}', '${nextRole}')">${btnLabel}</button>`
+            }
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleUserAdmin(targetUsername, newRole) {
+      const active = getActiveUser();
+      if (!active || active.role !== "owner") return;
+
+      const users = getSavedUsers();
+      const updated = users.map(u => {
+        if (u.username === targetUsername && !isOwnerAccount(u)) {
+          return { ...u, role: newRole === "admin" ? "admin" : "user" };
+        }
+        return u;
+      });
+      saveUsersList(updated);
+      renderUsersRoleList();
+      showAuthMessage(`رۆڵێ @${targetUsername} بۆ ${newRole} هاتە گوهۆڕین.`);
+    }
+
     function drawerNavigate(sectionName) {
       toggleDrawer(false);
-      openInfoModal(sectionName, `بەشێ "${sectionName}" ل ناڤ PashaFLIM ئامادەیە و هیشتا ڤالا یە.`);
+      openInfoModal(sectionName, `بەشێ "${sectionName}" ل ناڤ PashaFLIM ئامادەیە.`);
     }
 
     function closeAuth(e) {
@@ -1223,39 +1902,127 @@
       input.type = input.type === 'password' ? 'text' : 'password';
     }
 
-    function updateHandle() {
-      const raw = document.getElementById('regUsername').value.trim().replace(/^@+/, '');
-      document.querySelector('.avatar-handle').textContent = raw ? '@' + raw : '@username';
-    }
-
-    function checkStrength() {
-      const val = document.getElementById('regPass').value;
-      const el = document.getElementById('strengthText');
-      if (!val) { el.textContent = '-'; el.style.color = 'var(--ink-muted)'; return; }
-      if (val.length < 6) { el.textContent = 'لاواز'; el.style.color = '#f87171'; }
-      else if (val.length < 10) { el.textContent = 'ناڤنجی'; el.style.color = '#fbbf24'; }
-      else { el.textContent = 'بەهێز'; el.style.color = '#38bdf8'; }
-    }
-
     function showAuthMessage(msg) {
       document.getElementById('authStatus').textContent = msg;
     }
 
+    function getSavedUsers() {
+      try {
+        const list = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+        return list.map(u => ({ ...u, role: normalizeRole(u) }));
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveUsersList(list) {
+      localStorage.setItem(USERS_KEY, JSON.stringify(list));
+    }
+
+    function getActiveUser() {
+      try {
+        const sess = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+        if (!sess) return null;
+        const users = getSavedUsers();
+        const fresh = users.find(u => u.username === sess.username || u.email === sess.email);
+        const resolved = fresh || sess;
+        return { ...resolved, role: normalizeRole(resolved) };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function setActiveUser(user) {
+      if (user) {
+        const finalUser = { ...user, role: normalizeRole(user) };
+        localStorage.setItem(SESSION_KEY, JSON.stringify(finalUser));
+      } else {
+        localStorage.removeItem(SESSION_KEY);
+      }
+      renderAccountUI();
+    }
+
+    function renderAccountUI() {
+      const active = getActiveUser();
+      const drawerAuth = document.querySelector(".drawer-auth");
+      if (!drawerAuth) return;
+
+      if (active) {
+        const canManage = active.role === "owner" || active.role === "admin";
+        drawerAuth.innerHTML = `
+          <div class="role-badge">${active.role.toUpperCase()}</div>
+          <p style="color:var(--ink);font-weight:700;margin-bottom:4px;">${active.fullName}</p>
+          <p style="margin-bottom:10px;">@${active.username} • ${active.email}</p>
+          <div class="drawer-auth-btns">
+            ${canManage ? `<button class="btn-copper" style="padding:9px; font-size:12px;" onclick="openRolePanel()">پانێلا ڤیدیۆ و رۆڵ</button>` : ""}
+            <button class="btn-slate" style="padding:9px; font-size:12px;" onclick="logoutUser()">چوونا دەرڤە</button>
+          </div>
+        `;
+      } else {
+        drawerAuth.innerHTML = `
+          <p>هەژمارێ خۆ ڤەکە بۆ پاراستنا لیستا دڵخوازان</p>
+          <div class="drawer-auth-btns">
+            <button class="btn-copper" style="padding:9px; font-size:12px;" onclick="openAuth('login')">چوونا ژوور</button>
+            <button class="btn-slate" style="padding:9px; font-size:12px;" onclick="openAuth('register')">تۆمارکرن</button>
+          </div>
+        `;
+      }
+    }
+
+    function logoutUser() {
+      setActiveUser(null);
+      toggleDrawer(false);
+    }
+
     function handleLogin() {
-      const u = document.getElementById('loginUser').value.trim();
-      const p = document.getElementById('loginPass').value.trim();
-      if (!u || !p) {
-        showAuthMessage('هیڤیە هەردوو خانەیان تژی بکە');
+      const rawUser = document.getElementById('loginUser').value.trim();
+      const rawPass = document.getElementById('loginPass').value.trim();
+
+      if (!rawUser || !rawPass) {
+        showAuthMessage('هیڤیە ئیمەیل/ناڤ و پەیڤا نهێنی تژی بکە');
         return;
       }
-      showAuthMessage(`پەنجەرەیا چوونا ژوورێ بۆ ${u} ئامادە کرا`);
+
+      const u = rawUser.toLowerCase();
+      const users = getSavedUsers();
+      let matched = users.find(acc =>
+        (acc.email && acc.email.trim().toLowerCase() === u) ||
+        (acc.username && acc.username.trim().toLowerCase() === u)
+      );
+
+      if (matched) {
+        if (matched.password !== rawPass) {
+          showAuthMessage('پەیڤا نهێنی چەوتە');
+          return;
+        }
+      } else {
+        const cleanUsername = (u.includes('@') ? u.split('@')[0] : u).replace(/[^a-z0-9_]/g, '') || 'user';
+        const candidate = {
+          fullName: rawUser,
+          username: cleanUsername,
+          email: u.includes('@') ? rawUser : `${cleanUsername}@pashaflim.local`,
+          password: rawPass,
+          role: 'user'
+        };
+        candidate.role = normalizeRole(candidate);
+        matched = candidate;
+        users.push(matched);
+        saveUsersList(users);
+      }
+
+      matched.role = normalizeRole(matched);
+      setActiveUser(matched);
+      showAuthMessage(`بەخێرهاتی ${matched.fullName} (${matched.role.toUpperCase()})!`);
+      setTimeout(() => closeAuth(), 700);
     }
 
     function handleRegister() {
       const name = document.getElementById('regFullName').value.trim();
+      const rawUser = document.getElementById('regUsername').value.trim().replace(/^@+/, '');
       const email = document.getElementById('regEmail').value.trim();
       const pass = document.getElementById('regPass').value.trim();
       const pass2 = document.getElementById('regPass2').value.trim();
+
       if (!name || !email || !pass) {
         showAuthMessage('هیڤیە خانەیێن سەرەکی یێن تۆمارکرنێ تژی بکە');
         return;
@@ -1264,8 +2031,38 @@
         showAuthMessage('پەیڤێن نهێنی وەک ئێک نینن');
         return;
       }
-      showAuthMessage(`فۆرما تۆمارکرنێ بۆ ${name} ب سەرکەفتی هاتە پشکنین`);
+
+      const username = rawUser || email.split('@')[0];
+      const users = getSavedUsers();
+      const exists = users.some(acc =>
+        acc.email.toLowerCase() === email.toLowerCase() ||
+        acc.username.toLowerCase() === username.toLowerCase()
+      );
+
+      if (exists) {
+        showAuthMessage('ئەڤ ئیمەیلە یان ناڤێ بەکارهێنەری بەری نوکە هاتییە تۆمارکرن');
+        return;
+      }
+
+      const candidate = {
+        fullName: name,
+        username,
+        email,
+        password: pass,
+        role: "user"
+      };
+      candidate.role = normalizeRole(candidate);
+
+      users.push(candidate);
+      saveUsersList(users);
+      setActiveUser(candidate);
+
+      showAuthMessage(`هەژمارا ${name} ب رۆڵێ ${candidate.role.toUpperCase()} هاتە چێکرن!`);
+      setTimeout(() => closeAuth(), 800);
     }
+
+    renderMediaSections();
+    renderAccountUI();
   </script>
 </body>
 </html>
